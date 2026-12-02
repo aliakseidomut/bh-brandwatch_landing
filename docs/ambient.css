@@ -1,0 +1,36 @@
+/* Abstract backdrops are decorative, clipped, and animated only in view.
+   Motion is limited to transforms/opacity; controls share the page's pause state. */
+.ambient-host{position:relative;isolation:isolate}
+.hero-band{background:linear-gradient(110deg,#fff 37%,#f5f7ff);overflow:clip}
+.hero-band .hero:before{display:none}
+.ambient-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit;contain:paint}
+.ambient-layer *{pointer-events:none;animation-play-state:paused!important}
+.ambient-in-view .ambient-layer *{animation-play-state:running!important}
+.ambient-field{position:absolute;display:block;border-radius:50%;transform-origin:center}
+.hero.ambient-host:after{display:none}
+.ambient-hero{inset:-35px calc(-1*var(--gutter)) -15px 25%;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 85%,transparent 100%)}
+.ambient-hero .field-one{width:650px;height:560px;right:-70px;top:-130px;background:radial-gradient(ellipse,#a6bcff55 0%,#bdceff28 38%,transparent 70%);animation:ambient-drift-a 22s ease-in-out infinite alternate}
+.ambient-hero .field-two{width:500px;height:450px;left:8%;bottom:-110px;background:radial-gradient(ellipse,#b0afff3b 0%,#d0d5ff18 42%,transparent 71%);animation:ambient-drift-b 28s ease-in-out infinite alternate}
+.ambient-hero .field-three{width:340px;height:360px;right:5%;top:24%;background:radial-gradient(ellipse,#8dd5f12c 0%,transparent 67%);animation:ambient-drift-c 19s ease-in-out infinite alternate}
+.ambient-hero .ambient-contour{position:absolute;width:570px;height:570px;right:-140px;top:15px;opacity:.38;animation:ambient-orbit 36s linear infinite}
+.ambient-contour{fill:none;stroke:#7796eb;stroke-width:1}
+.ambient-platform{mask-image:linear-gradient(180deg,#000 0%,#000 22%,transparent 76%)}
+.ambient-platform .contour-cloud{position:absolute;width:900px;height:650px;right:-360px;top:-245px;opacity:.56;animation:ambient-contours 26s ease-in-out infinite alternate;transform-origin:60% 50%}
+.ambient-platform .contour-echo{position:absolute;width:650px;height:550px;left:-410px;top:45%;opacity:.3;animation:ambient-contours 32s ease-in-out -12s infinite alternate;transform-origin:50% 50%}
+.ambient-platform .ambient-contour{width:100%;height:100%;stroke:#7d9de5;stroke-width:.8}
+.ambient-platform .field-one{width:520px;height:420px;right:-140px;top:-110px;background:radial-gradient(ellipse,#9fbaff33,transparent 70%);animation:ambient-drift-b 24s ease-in-out infinite alternate}
+.ambient-demo .field-one{width:680px;height:590px;left:-330px;bottom:-340px;background:radial-gradient(ellipse,#526dff55 0%,#3959eb24 38%,transparent 70%);animation:ambient-drift-c 25s ease-in-out infinite alternate}
+.ambient-demo .field-two{width:500px;height:500px;left:28%;top:-360px;background:radial-gradient(ellipse,#7584ff40,transparent 70%);animation:ambient-drift-a 30s ease-in-out infinite alternate}
+.ambient-ribbon{position:absolute;width:700px;height:400px;border:1px solid #b0bfff1f;border-radius:50%;left:-320px;bottom:-220px;transform:rotate(-25deg);animation:ambient-ribbon 28s ease-in-out infinite alternate}
+.ambient-ribbon:nth-of-type(4){width:790px;height:450px;left:-355px;bottom:-250px;animation-delay:-8s;border-color:#a1b3ff17}
+.ambient-ribbon:nth-of-type(5){width:890px;height:510px;left:-390px;bottom:-290px;animation-delay:-16s;border-color:#a1b3ff12}
+@keyframes ambient-drift-a{0%{transform:translate3d(-35px,-18px,0) scale(.93) rotate(-12deg)}50%{transform:translate3d(20px,20px,0) scale(1.05) rotate(4deg)}100%{transform:translate3d(-15px,55px,0) scale(1.13) rotate(15deg)}}
+@keyframes ambient-drift-b{0%{transform:translate3d(0,30px,0) scale(.9)}100%{transform:translate3d(80px,-35px,0) scale(1.12)}}
+@keyframes ambient-drift-c{0%{transform:translate3d(-10px,20px,0) scale(.95)}100%{transform:translate3d(45px,-40px,0) scale(1.18)}}
+@keyframes ambient-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes ambient-contours{0%{transform:rotate(-14deg) translate3d(-10px,0,0) scale(.96)}100%{transform:rotate(11deg) translate3d(45px,25px,0) scale(1.05)}}
+@keyframes ambient-ribbon{0%{transform:rotate(-25deg) translate3d(0,0,0)}100%{transform:rotate(-8deg) translate3d(45px,-25px,0)}}
+.motion-paused .ambient-layer *{animation-play-state:paused!important}
+@media(max-width:820px){.ambient-hero{inset:28% calc(-1*var(--gutter)) 0 0;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent)}.ambient-hero .field-one{width:520px;height:500px;right:-150px;top:0}.ambient-hero .ambient-contour{width:450px;height:450px;right:-200px;top:120px}.ambient-platform .contour-cloud{width:650px;height:500px;right:-350px;top:-150px;opacity:.4}.ambient-platform .contour-echo{display:none}.ambient-demo .field-one{width:500px;height:500px;bottom:15%;left:-350px}.ambient-demo .ambient-ribbon{bottom:20%}}
+@media(max-width:520px){.ambient-hero .field-two{width:360px;height:350px;left:-80px}.ambient-hero .field-three{display:none}.ambient-hero .ambient-contour{opacity:.25}.ambient-demo .field-two{display:none}.ambient-ribbon:nth-of-type(5){display:none}}
+@media(prefers-reduced-motion:reduce){.ambient-layer *{animation:none!important;transform:none!important}}
