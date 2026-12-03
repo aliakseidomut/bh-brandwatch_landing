@@ -13,17 +13,17 @@ const problems = [
   result: 'ИИ выделяет повторяющиеся темы и определяет тональность отзывов, чтобы команда видела сильные и слабые стороны товара.',
  },
  {
-  problem: 'Отзывов много, а что менять — непонятно',
-  context: 'Маркетинг и производство опираются на разные примеры. Обсуждение начинается заново с каждой новой жалобой.',
-  solution: 'Обсуждайте улучшения на основе отзывов',
-  result: 'ИИ готовит сводку и связывает темы с исходными материалами. Команда получает основания, чтобы проверить продукт, упаковку или описание товара.',
+  problem: 'Негатив легко пропустить в потоке отзывов',
+  context: 'Пока команда вручную проверяет площадки, жалобы остаются без внимания. Важно замечать недовольство покупателей и разбирать его причины.',
+  solution: 'Вовремя замечайте негатив',
+  result: 'IRISBRAND AI выделяет негативные отзывы в собранных материалах и помогает увидеть повторяющиеся жалобы. Открывайте первоисточник, проверяйте контекст и решайте, где нужен ответ.',
  },
 ];
 function ReviewLines() {
  return <span className="story-lines"><i /><i /></span>;
 }
 function StoryVisual({index}) {
- return <div className={'story-visual story-visual-'+index} data-visual aria-label={['Схема сбора отзывов из выбранных источников','Пример группировки отзывов по темам','Пример сводки для проверки продукта'][index]}>
+ return <div className={'story-visual story-visual-'+index} data-visual aria-label={['Схема сбора отзывов из выбранных источников','Пример группировки отзывов по темам','Пример выделения негативных отзывов'][index]}>
   <span className="story-demo-label">Схема работы</span>
   <div className="story-stage" aria-hidden="true">
    {index === 0 && <>
@@ -31,7 +31,12 @@ function StoryVisual({index}) {
     <span className="story-floating-note story-note-one">Комментарий<ReviewLines /></span><span className="story-floating-note story-note-two">Отзыв о товаре<ReviewLines /></span>
    </>}
    {index === 1 && <div className="story-analysis"><div className="story-scan-area"><ReviewLines /><ReviewLines /><div className="story-scan-light" /></div><div className="story-theme-list">{[['Качество ткани','Хвалят'],['Размер','Жалуются'],['Упаковка','Ожидают улучшений']].map(([topic,sentiment],i)=><div className={'story-theme story-tone-'+i} style={{'--i':i}} key={topic}><span className="story-theme-dot" /><strong>{topic}</strong><span>{sentiment}</span></div>)}</div><div className="story-window-footer">Пример тем · с опорой на исходные отзывы</div></div>}
-   {index === 2 && <div className="story-summary"><div className="story-summary-back" /><div className="story-summary-paper"><div className="story-window-heading"><span className="story-window-dot" />ИИ-сводка для команды<span className="story-ready">✓</span></div><div className="story-summary-content">{[['Наблюдение','Повторяются вопросы к размеру'],['Основание','Отзывы и ссылки на источники'],['Что проверить','Размерную сетку и описание']].map(([label,value],i)=><div className="story-finding" style={{'--i':i}} key={label}><span>{label}</span><strong>{value}</strong></div>)}</div><div className="story-window-footer">Пример вывода для обсуждения</div></div></div>}
+   {index === 2 && <div className="story-negative-feed">
+    <div className="story-window-heading"><span className="story-window-dot" />Отзывы, требующие внимания</div>
+    <div className="story-negative-items">{[['Упаковка','Товар пришёл в повреждённой упаковке'],['Размер','Размер отличается от описания'],['Качество','После стирки ткань потеряла форму']].map(([topic,text],i)=><div className="story-negative-item" style={{'--i':i}} key={topic}><div className="story-negative-meta"><span>{topic}</span><span className="story-negative-badge">Негатив</span></div><p>{text}</p><span className="story-original">Исходный отзыв ↗</span></div>)}</div>
+    <div className="story-window-footer">Примеры отзывов · выбранные источники</div>
+   </div>}
+
   </div>
  </div>;
 }

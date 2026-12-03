@@ -1603,3 +1603,5 @@ p {
 
 .flow-core strong{font-size:14px;letter-spacing:-.6px}
 @media(max-width:520px){.hero .hero-product-lockup h1{font-size:clamp(21px,6.2vw,32px)}.hero-product-lockup{gap:9px}}
+
+.sources-subtitle{margin:16px 0 0;font-size:18px;line-height:1.5;color:#626c78}
