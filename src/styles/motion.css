@@ -1,0 +1,240 @@
+/* Motion enhances visible content; no section depends on animation to appear. */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--blue);
+  z-index: 60;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.motion-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.motion-toggle {
+  font:
+    500 11px/1.4 "Golos Text",
+    sans-serif;
+  min-height: 36px;
+  border: 1px solid #d5def3;
+  background: white;
+  color: var(--blue);
+  padding: 8px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.motion-toggle:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.collection-caption {
+  align-items: center;
+}
+.collection-stage .flow-particles {
+  animation: signal-travel 3.4s linear infinite;
+  animation-play-state: paused;
+}
+.collection-stage.flow-on-screen .flow-particles,
+.collection-stage.flow-on-screen .stream-hub.replay .flow-particles {
+  animation: signal-travel 3.4s linear infinite;
+  animation-play-state: running;
+}
+.flow-particles path:nth-child(2) {
+  stroke-dasharray: 3 300;
+  animation: signal-offset 4s linear infinite;
+}
+.flow-particles path:nth-child(3) {
+  stroke-dasharray: 3 360;
+  animation: signal-offset 4.8s linear infinite;
+}
+.collection-stage .hub-node {
+  animation: none;
+}
+.collection-stage:not(.flow-on-screen) .flow-particles path {
+  animation-play-state: paused;
+}
+@keyframes signal-travel {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes signal-offset {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hub-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 28px #3959eb10,
+      0 0 0 0 #3959eb00;
+  }
+  50% {
+    box-shadow:
+      0 12px 38px #3959eb20,
+      0 0 0 8px #3959eb08;
+  }
+}
+.tilt-surface {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+.button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background 0.2s,
+    box-shadow 0.25s,
+    transform 0.25s !important;
+}
+.button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-150%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, #ffffff38, transparent);
+  pointer-events: none;
+  transition: transform 0.65s;
+}
+.button:hover:before,
+.button:focus-visible:before {
+  transform: translateX(150%);
+}
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px #3959eb1c;
+}
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.related-products a,
+.award-card {
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s,
+    border-color 0.2s;
+}
+.related-products a:hover,
+a.award-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px #24354b0d;
+}
+.source-grid > div .source-icon {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.source-grid > div:hover .source-icon {
+  transform: translateY(-6px) rotate(-5deg);
+  box-shadow: 0 8px 20px #3959eb10;
+  border-color: #aabcf8;
+}
+.feature-tab {
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+.feature-tab:hover {
+  transform: translateX(4px);
+}
+.faq-list summary:after {
+  transition:
+    transform 0.3s,
+    background-size 0.3s;
+}
+.faq-list details[open] summary:after {
+  transform: rotate(180deg);
+}
+.related-products {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.motion-paused .collection-stage *,
+.motion-paused .flow-particles path {
+  animation: none !important;
+}
+.motion-paused .tilt-surface,
+.motion-paused .button,
+.motion-paused .button:before,
+.motion-paused .related-products a,
+.motion-paused .award-card,
+.motion-paused .source-icon,
+.motion-paused .feature-tab,
+.motion-paused .faq-list summary:after {
+  transition: none !important;
+}
+.motion-paused .button:hover,
+.motion-paused .related-products a:hover,
+.motion-paused a.award-card:hover,
+.motion-paused .source-grid > div:hover .source-icon,
+.motion-paused .feature-tab:hover {
+  transform: none;
+}
+@media (max-width: 640px) {
+  .related-products {
+    grid-template-columns: 1fr;
+  }
+  .motion-controls {
+    gap: 8px;
+  }
+  .motion-toggle {
+    font-size: 10px;
+  }
+  .collection-caption {
+    align-items: flex-start;
+  }
+  .collection-caption .motion-controls > span {
+    font-size: 10px;
+  }
+}
+@media (hover: none) {
+  .button:hover,
+  .related-products a:hover,
+  a.award-card:hover,
+  .feature-tab:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button:hover,
+  .related-products a:hover,
+  a.award-card:hover,
+  .source-grid > div:hover .source-icon,
+  .feature-tab:hover {
+    transform: none;
+  }
+}
+
+/* Keep scroll stable: no entrance transforms, pointer tilt, or animated large shadows. */
+.source-grid .source-icon {
+  background: #fff;
+  overflow: hidden;
+}
+.source-icon img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+}

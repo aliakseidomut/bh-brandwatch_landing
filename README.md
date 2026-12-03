@@ -1,13 +1,38 @@
-# brandmonitor
+# IRISBRAND
 
-Landing page for brandmonitor: brand monitoring and aggregate review analysis.
+React landing page for brand monitoring and review analysis from agreed sources.
 
-## Website
+## Development
 
-https://aliakseidomut.github.io/bh-brandwatch_landing/
+Requires Node.js 22.12+ and npm.
 
-GitHub Pages publishes the `docs/` directory from the `main` branch. All production assets are bundled locally. `.nojekyll` enables plain static hosting.
+```sh
+npm ci
+npm run dev
+```
 
-To update the deployed landing from the local Sites checkout, copy the contents of `brand-watch/dist/` into `docs/`, keep `.nojekyll`, review the diff, then commit and push to `main`.
+Open the local address printed by Vite. Edit `src/components/`, `src/styles/`
+and `public/assets/`. React state drives the hero rotation, mobile navigation,
+feature tabs, source examples, business selection and demo form.
+Animations respect reduced-motion preferences.
 
-The form validates input but does not send or store submissions. Product examples use illustrative data; availability of sources and functionality is discussed during a demonstration.
+## Checks and production build
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Vite builds the site into `docs/`, using relative asset URLs suitable for GitHub
+Pages at https://aliakseidomut.github.io/bh-brandwatch_landing/.
+GitHub Pages publishes `docs/` from `main`. Deploy by committing the source and
+generated `docs/` output, then pushing to `main`. A local build alone does not
+update the public website.
+
+`src/` and `public/` are the source of truth. Do not edit the generated `docs/` output manually.
+
+The form validates input but does not send or store submissions. Product
+examples use illustrative data. Sources, including specific social accounts,
+communities and channels, are agreed before launch; full internet coverage is
+not promised.
