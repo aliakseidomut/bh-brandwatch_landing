@@ -18,12 +18,18 @@ const problems = [
   solution: 'Вовремя замечайте негатив',
   result: 'IRISBRAND AI выделяет негативные отзывы в собранных материалах и помогает увидеть повторяющиеся жалобы. Открывайте первоисточник, проверяйте контекст и решайте, где нужен ответ.',
  },
+ {
+  problem: 'Собственные показатели не дают картины рынка',
+  context: 'Важно понимать, как заметен ваш бренд на фоне конкурентов и какие публикации привлекают больше внимания.',
+  solution: 'Сравнивайте охваты с конкурентами',
+  result: 'Сопоставляйте доступные показатели охвата за один период и по согласованным источникам. Возможность сравнения зависит от данных площадок; список конкурентов и метрики определим до запуска.',
+ },
 ];
 function ReviewLines() {
  return <span className="story-lines"><i /><i /></span>;
 }
 function StoryVisual({index}) {
- return <div className={'story-visual story-visual-'+index} data-visual aria-label={['Схема сбора отзывов из выбранных источников','Пример группировки отзывов по темам','Пример выделения негативных отзывов'][index]}>
+ return <div className={'story-visual story-visual-'+index} data-visual aria-label={['Схема сбора отзывов из выбранных источников','Пример группировки отзывов по темам','Пример выделения негативных отзывов','Иллюстрация сравнения охватов брендов'][index]}>
   <span className="story-demo-label">Схема работы</span>
   <div className="story-stage" aria-hidden="true">
    {index === 0 && <>
@@ -37,6 +43,13 @@ function StoryVisual({index}) {
     <div className="story-window-footer">Примеры отзывов · выбранные источники</div>
    </div>}
 
+   {index === 3 && <div className="story-comparison">
+    <div className="story-window-heading"><span className="story-window-dot" />Сравнение охватов</div>
+    <div className="story-comparison-body"><span className="story-comparison-period">Один период · одинаковые источники</span>
+     {[['Ваш бренд','78%'],['Конкурент А','58%'],['Конкурент Б','42%']].map(([label,width],i)=><div className="story-comparison-row" key={label} style={{'--i':i,'--bar-width':width}}><span>{label}</span><div className="story-comparison-track"><i /></div></div>)}
+    </div>
+    <div className="story-window-footer">Условный пример · не реальные показатели</div>
+   </div>}
   </div>
  </div>;
 }
