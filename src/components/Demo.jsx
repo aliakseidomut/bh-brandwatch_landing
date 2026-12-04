@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
-export default function Demo({ business, onBusinessChange, onOpenPolicy }) {
+export default function Demo({ onOpenPolicy }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <section className="demo-section container ambient-host" id="lead">
@@ -51,21 +51,6 @@ export default function Demo({ business, onBusinessChange, onOpenPolicy }) {
           required={true}
           maxLength="254"
         />
-        <label htmlFor="business">
-          {"Ваш бизнес "}
-          <span>{"необязательно"}</span>
-        </label>
-        <select
-          id="business"
-          name="business"
-          value={business}
-          onChange={(event) => onBusinessChange(event.target.value)}
-        >
-          <option value="">{"Выберите сферу"}</option>
-          <option>{"Текстиль и товары для дома"}</option>
-          <option>{"Корма и товары для животных"}</option>
-          <option>{"Другие потребительские товары"}</option>
-        </select>
         <button className="button" type="submit">
           {"Запросить демонстрацию"}
         </button>

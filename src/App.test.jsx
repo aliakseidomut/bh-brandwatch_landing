@@ -95,11 +95,9 @@ describe("IRISBRAND AI landing", () => {
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(button);
   });
-  it("selects the business, validates the demo form and opens privacy details", async () => {
+  it("validates the demo form and opens privacy details", async () => {
     const user = userEvent.setup();
     const { container } = render(<App />);
-    await user.selectOptions(screen.getByLabelText(/Ваш бизнес/), "Текстиль и товары для дома");
-    expect(screen.getByLabelText(/Ваш бизнес/).value).toBe("Текстиль и товары для дома");
     const form = container.querySelector(".demo-form");
     fireEvent.submit(form);
     expect(screen.getByRole("status", { hidden: true }).hidden).toBe(true);

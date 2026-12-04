@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Problems from "./components/Problems.jsx";
@@ -14,7 +14,6 @@ import IconLibrary from "./components/IconLibrary.jsx";
 import { usePageMotion } from "./hooks.js";
 
 export default function App() {
-  const [business, setBusiness] = useState("");
   const dialogRef = useRef(null);
   const progressRef = useRef(null);
   usePageMotion(progressRef);
@@ -33,8 +32,6 @@ export default function App() {
         <Sources />
         <Faq />
         <Demo
-          business={business}
-          onBusinessChange={setBusiness}
           onOpenPolicy={() => dialogRef.current.showModal()}
         />
         <Company />
