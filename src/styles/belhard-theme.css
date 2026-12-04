@@ -738,7 +738,8 @@ p {
   padding-block: 70px 80px;
   gap: clamp(24px, 4vw, 60px);
   min-height: 650px;
-  grid-template-columns: 1fr 1.04fr;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
 }
 .hero:before {
   content: "";
@@ -776,8 +777,13 @@ p {
 }
 .hero-copy {
   min-width: 0;
+  width: 100%;
+  max-width: 720px;
+  padding-bottom: 0;
+  text-align: center;
 }
 .hero-actions {
+  justify-content: center;
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -1413,6 +1419,7 @@ p {
 .hero-product-lockup {
   font-size: 30px;
   margin-bottom: 16px;
+  justify-content: center;
 }
 .hero-product-lockup img,
 .irisbrand-brand img {
@@ -1446,6 +1453,7 @@ p {
 }
 .slogan-progress {
   display: flex;
+  justify-content: center;
   gap: 7px;
   margin: 24px 0 28px;
 }
@@ -1574,7 +1582,7 @@ p {
  .sources .source-icon{width:40px;height:40px}.sources .source-icon img{width:32px;height:32px}
  .company-compact .company-facts dt{font-size:40px}
  .hero .hero-product-lockup h1{font-size:clamp(27px,7.8vw,38px)}.hero-product-lockup img{width:32px;height:32px}
- .hero .rotating-headline{font-size:26px;line-height:1.2}.hero .hero-actions{gap:10px}.hero .hero-caption{margin-top:16px}
+ .hero .rotating-headline{font-size:26px;line-height:1.2;min-height:3.6em}.hero .hero-actions{gap:10px}.hero .hero-caption{margin-top:16px}
  #solution .feature-panel{padding:22px 18px;min-height:355px}#solution .feature-panel h3{font-size:22px}
  .schema-document{padding:18px}.schema-report>div{grid-template-columns:1fr;gap:6px}.schema-report dd{font-size:13px}
  .lead-outcomes{font-size:15px}.faq-list summary{font-size:15px}
@@ -1611,5 +1619,5 @@ p {
 
 .sources-subtitle{margin:16px 0 0;font-size:18px;line-height:1.5;color:#626c78}
 
-.hero-product-summary{max-width:460px;margin:0 0 24px;font-size:17px;line-height:1.55;color:#626c78}
-@media(max-width:600px){.hero-product-summary{font-size:15px;margin:0 0 22px;max-width:330px}}
+.hero-product-summary{max-width:560px;margin:0 auto 24px;font-size:17px;line-height:1.55;color:#626c78}
+@media(max-width:600px){.hero-product-summary{font-size:15px;margin:0 auto 22px;max-width:330px}}
