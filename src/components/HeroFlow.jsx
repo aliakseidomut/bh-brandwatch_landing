@@ -11,33 +11,6 @@ const paths = [
   "M467 112V132Q467 150 447 150H310Q280 150 280 180",
 ];
 
-const widePaths = [
-  "M240 55H285Q305 55 305 75V119Q305 139 325 139H360",
-  "M240 139H360",
-  "M240 223H285Q305 223 305 203V159Q305 139 325 139H360",
-];
-
-function FlowWires({ layout, viewBox, paths, outputPath }) {
-  return (
-        <svg className={`flow-wires flow-wires-${layout}`} viewBox={viewBox} preserveAspectRatio="none" fill="none">
-          {paths.map((d, index) => <React.Fragment key={d}>
-            <path className="flow-wire" d={d} />
-            <path className={`flow-beam flow-beam-${index}`} pathLength="100" d={d} />
-            <g className="flow-message" style={{offsetPath: `path('${d}')`, "--packet-delay": `${index * .22}s`}}>
-              <rect x="-11" y="-8" width="22" height="16" rx="5" />
-              <path d="M-6-2H6M-6 2H2" />
-            </g>
-            <g className="flow-message flow-message-follow" style={{offsetPath: `path('${d}')`, "--packet-delay": `${index * .22 + .8}s`}}>
-              <rect x="-11" y="-8" width="22" height="16" rx="5" />
-              <path d="M-6-2H6M-6 2H2" />
-            </g>
-          </React.Fragment>)}
-          <path className="flow-wire" d={outputPath} />
-          <path className="flow-beam flow-beam-output" pathLength="100" d={outputPath} />
-        </svg>
-  );
-}
-
 export default function HeroFlow() {
   return (
     <figure className="hero-cycle" data-visual aria-label="Схема: согласованные источники, ИИ-анализ отзывов, сводка для команды">
@@ -54,8 +27,22 @@ export default function HeroFlow() {
           ))}
         </div>
 
-        <FlowWires layout="vertical" viewBox="0 0 560 460" paths={paths} outputPath="M280 258V328" />
-        <FlowWires layout="wide" viewBox="0 0 1000 280" paths={widePaths} outputPath="M640 139H690" />
+        <svg className="flow-wires" viewBox="0 0 560 460" preserveAspectRatio="none" fill="none">
+          {paths.map((d, index) => <React.Fragment key={d}>
+            <path className="flow-wire" d={d} />
+            <path className={`flow-beam flow-beam-${index}`} pathLength="100" d={d} />
+            <g className="flow-message" style={{offsetPath: `path('${d}')`, "--packet-delay": `${index * .22}s`}}>
+              <rect x="-11" y="-8" width="22" height="16" rx="5" />
+              <path d="M-6-2H6M-6 2H2" />
+            </g>
+            <g className="flow-message flow-message-follow" style={{offsetPath: `path('${d}')`, "--packet-delay": `${index * .22 + .8}s`}}>
+              <rect x="-11" y="-8" width="22" height="16" rx="5" />
+              <path d="M-6-2H6M-6 2H2" />
+            </g>
+          </React.Fragment>)}
+          <path className="flow-wire" d="M280 258V328" />
+          <path className="flow-beam flow-beam-output" pathLength="100" d="M280 258V328" />
+        </svg>
 
         <div className="flow-core-wrap">
           <div className="flow-core">

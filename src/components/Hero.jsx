@@ -22,7 +22,7 @@ export default function Hero() {
             />
             <h1>IRISBRAND <span className="brand-ai">AI</span></h1>
           </div>
-          <p className="hero-product-summary">Платформа для мониторинга и анализа отзывов о бренде в интернете.</p>
+          <p className="hero-product-summary">Платформа для мониторинга и анализа отзывов о бренде в открытых источниках.</p>
           <p className="rotating-headline" aria-live="off"><span className="hero-slogan is-active" key={active}>{slogans[active][0]}<br/><span>{slogans[active][1]}</span></span></p>
           <div className="slogan-progress" aria-hidden="true">
             <i className={active === 0 ? "is-active" : ""}></i>
