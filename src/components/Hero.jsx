@@ -1,7 +1,7 @@
 import React from "react";
 import HeroFlow from "./HeroFlow.jsx";
 import { useRotatingIndex } from "../hooks.js";
-const slogans = [['Защищайте', 'репутацию бренда.'], ['Измеряйте', 'узнаваемость бренда.'], ['Анализируйте', 'конкурентов.'], ['Узнавайте,', 'что важно клиентам.']];
+const slogans = [['Узнайте,', 'что о вас говорят клиенты.'], ['Защищайте', 'репутацию бренда.'], ['Измеряйте', 'узнаваемость бренда.'], ['Анализируйте', 'конкурентов.']];
 export default function Hero() {
   const active = useRotatingIndex(4, 4200);
   return (
@@ -22,6 +22,7 @@ export default function Hero() {
             />
             <h1>IRISBRAND <span className="brand-ai">AI</span></h1>
           </div>
+          <p className="hero-product-summary">Мониторинг отзывов о бренде с интерактивными отчётами.</p>
           <p className="rotating-headline" aria-live="off"><span className="hero-slogan is-active" key={active}>{slogans[active][0]}<br/><span>{slogans[active][1]}</span></span></p>
           <div className="slogan-progress" aria-hidden="true">
             <i className={active === 0 ? "is-active" : ""}></i>

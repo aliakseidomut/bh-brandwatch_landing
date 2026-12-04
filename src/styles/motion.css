@@ -226,7 +226,6 @@ a.award-card:hover {
   }
 }
 
-/* Keep scroll stable: no entrance transforms, pointer tilt, or animated large shadows. */
 .source-grid .source-icon {
   background: #fff;
   overflow: hidden;

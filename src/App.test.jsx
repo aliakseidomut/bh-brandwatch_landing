@@ -49,12 +49,12 @@ describe("IRISBRAND AI landing", () => {
     const { container, unmount } = render(<Hero />);
     const active = () =>
       container.querySelector(".hero-slogan.is-active").textContent;
-    expect(active()).toContain("репутацию бренда");
+    expect(active()).toContain("что о вас говорят клиенты");
     for (const phrase of [
+      "репутацию бренда",
       "узнаваемость бренда",
       "конкурентов",
-      "что важно клиентам",
-      "репутацию бренда",
+      "что о вас говорят клиенты",
     ]) {
       act(() => vi.advanceTimersByTime(4200));
       expect(active()).toContain(phrase);
@@ -76,7 +76,7 @@ describe("IRISBRAND AI landing", () => {
     act(() => vi.advanceTimersByTime(10000));
     expect(
       container.querySelector(".hero-slogan.is-active").textContent,
-    ).toContain("репутацию бренда");
+    ).toContain("что о вас говорят клиенты");
   });
   it("supports mobile menu opening, link closing and Escape", async () => {
     const user = userEvent.setup();
