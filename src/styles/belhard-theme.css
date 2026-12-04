@@ -874,6 +874,7 @@ p {
 }
 .demo-copy .eyebrow,
 .demo-copy > p:not(.eyebrow),
+.demo-copy .lead-outcomes,
 .demo-benefits {
   color: #d7deee;
 }
